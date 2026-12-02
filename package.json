@@ -1,0 +1,11 @@
+{
+  "name": "function-parse-sitemap",
+  "private": true,
+  "description": "Test harness for the sitemap cloud function. Runtime dependency is the unpinned sitemap-stream-parser the function requires.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=120000 test/sitemap-dos.test.js"
+  },
+  "dependencies": {
+    "sitemap-stream-parser": "1.7.0"
+  }
+}
