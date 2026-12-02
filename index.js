@@ -1,9 +1,15 @@
 const url = require('url');
 const sitemaps = require('sitemap-stream-parser');
 
-var domains = [];
-
 exports.getAllURLs = function(req, res){
+  // Must stay per-request: a module-level list would leak URLs between callers on a warm instance.
+  var domains = [];
+  function addURL(found){
+    if( ! domains.includes(found) ){
+      domains.push(found);
+    }
+  }
+
   // Okay... First, it's assumed that site is defined somehow.
   var url;
   if(req.body.site){
@@ -27,12 +33,6 @@ exports.getAllURLs = function(req, res){
   });
 
   // res.status( 201 ).send();
-}
-
-function addURL(url){
-  if( ! domains.includes(url) ){
-    domains.push(url);
-  }
 }
 
 function parseUrl(site){
