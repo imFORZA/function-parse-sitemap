@@ -1,0 +1,12 @@
+{
+  "name": "function-parse-sitemap",
+  "version": "1.0.0",
+  "description": "A google cloud function for accepting a URL and parsing a sitemap",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "sax": "^1.2.4"
+  }
+}
